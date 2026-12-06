@@ -9,7 +9,7 @@ export const SITE = {
   domain: 'capes.lepixelai.fr',
   url: 'https://capes.lepixelai.fr',
   description:
-    'MathPalette et Lemme : deux logiciels de bureau sobres pour rédiger et réviser les mathématiques en préparant le CAPES (Windows et macOS).',
+    'MathPalette et Lemme : deux outils simples pour rédiger et réviser les mathématiques en préparant le CAPES (Windows et macOS).',
   githubProfile: 'https://github.com/nathchap50-ai',
 };
 
