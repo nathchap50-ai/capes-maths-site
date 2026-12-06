@@ -1,0 +1,85 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/source-sans-3';
+import 'katex/dist/katex.min.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { LEMME, MATHPALETTE, SITE } from '../data/releases';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title = `${SITE.name} — MathPalette & Lemme`,
+  description = SITE.description,
+  currentPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(currentPath, SITE.url).toString();
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f3ea" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="conteneur site-header-inner">
+        <a href="/" class="marque" aria-label="CAPES Maths — Accueil">
+          <span class="marque-symbole" aria-hidden="true">∑</span>
+          <span>{SITE.name}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="/#mathpalette">MathPalette</a>
+          <a href="/#lemme">Lemme</a>
+          <a href={MATHPALETTE.webUrl}>Version web</a>
+          <a href="/installation" aria-current={currentPath === '/installation' ? 'page' : undefined}>
+            Installation
+          </a>
+          <a href="/mentions" aria-current={currentPath === '/mentions' ? 'page' : undefined}>
+            À propos
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="conteneur site-footer-inner">
+        <div>
+          <strong style="color: var(--encre); font-family: var(--police-code); font-size: 0.84rem;">
+            {SITE.domain}
+          </strong>
+          <span> · Outils indépendants pour préparer le CAPES de mathématiques</span>
+        </div>
+
+        <div class="footer-liens">
+          <a href={MATHPALETTE.webUrl}>MathPalette web</a>
+          <a href="/installation">Guide d’installation</a>
+          <a href={LEMME.githubUrl} target="_blank" rel="noopener noreferrer">Lemme sur GitHub ↗</a>
+          <a href="/mentions">À propos &amp; mentions</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MATHPALETTE } from '../data/releases';
+
+const win = MATHPALETTE.downloads.windows;
+const mac = MATHPALETTE.downloads.macos;
+---
+
+<BaseLayout
+  title="Installation et raccourcis — MathPalette · CAPES Maths"
+  description="Guide d'installation de MathPalette sur Windows et macOS, raccourcis clavier et astuces pour Word et Google Docs."
+  currentPath="/installation"
+>
+  <section class="bandeau-cahier">
+    <div class="conteneur hero" style="padding-bottom: 36px;">
+      <div class="hero-cadre">
+        <div class="surtitre">Guide d’installation</div>
+        <h1>Installer et utiliser MathPalette</h1>
+        <p class="hero-texte" style="margin-bottom: 0;">
+          Tout ce qu’il faut savoir pour la première ouverture sur Windows et macOS,
+          les raccourcis clavier et l’écriture d’équations dans Word et Google Docs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-page">
+    <div class="conteneur guide-stack">
+      <!-- Téléchargements directs -->
+      <article class="carte">
+        <h2>1. Installer sur votre ordinateur</h2>
+        <div class="grille-2" style="margin-top: 16px;">
+          <div class="encart">
+            <h3 style="margin-bottom: 8px;">Windows (10 et 11, 64 bits)</h3>
+            <p class="texte-doux">
+              Lancez <code>{win.filename}</code> ({win.size}). L’installation se fait pour votre
+              compte utilisateur, sans droits administrateur.
+            </p>
+            <p class="texte-doux">
+              <strong>Avertissement Windows SmartScreen :</strong> l’installeur n’est pas encore
+              signé par un certificat commercial. Au premier lancement, cliquez sur
+              <em>« Informations complémentaires »</em> puis sur <em>« Exécuter quand même »</em>.
+            </p>
+            <a href={win.url} class="bouton bouton-primaire" style="margin-top: 6px;">
+              Télécharger pour Windows ({win.size})
+            </a>
+          </div>
+
+          <div class="encart">
+            <h3 style="margin-bottom: 8px;">macOS (Apple Silicon et Intel)</h3>
+            <p class="texte-doux">
+              Ouvrez <code>{mac.filename}</code> ({mac.size}) et glissez <strong>MathPalette</strong>
+              dans le dossier <em>Applications</em>.
+            </p>
+            <p class="texte-doux">
+              <strong>Écriture directe au curseur :</strong> pour utiliser le raccourci d’écriture
+              directe, accordez l’autorisation dans <em>Réglages Système → Confidentialité et
+              sécurité → Accessibilité</em>. La recherche et la copie fonctionnent déjà sans cela.
+            </p>
+            <a href={mac.url} class="bouton bouton-encre" style="margin-top: 6px;">
+              Télécharger pour macOS ({mac.size})
+            </a>
+          </div>
+        </div>
+
+        <p class="texte-doux" style="margin-top: 18px; margin-bottom: 0;">
+          Pas envie d’installer tout de suite ? La <a href={MATHPALETTE.webUrl} class="lien">version web de MathPalette</a>
+          s’ouvre directement dans votre navigateur (sans raccourci global ni écriture automatique dans Google Docs).
+        </p>
+      </article>
+
+      <!-- Raccourcis clavier -->
+      <article class="carte">
+        <h2>2. Raccourcis essentiels</h2>
+        <p class="texte-doux">
+          Sur Mac, le raccourci global par défaut est <kbd>⌃</kbd>+<kbd>⌥</kbd>+<kbd>M</kbd>.
+          Dans la palette, <kbd>⌘</kbd> remplace <kbd>Ctrl</kbd>.
+        </p>
+
+        <div class="tableau-enveloppe">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th>Raccourci</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd></td>
+                <td>Ouvre la palette depuis n’importe quel logiciel</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
+                <td>Place le curseur dans la recherche (fenêtre principale)</td>
+              </tr>
+              <tr>
+                <td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td>
+                <td>Parcourt les résultats</td>
+              </tr>
+              <tr>
+                <td><kbd>Entrée</kbd></td>
+                <td>Copie le symbole ou ouvre le modèle à remplir</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Entrée</kbd></td>
+                <td>Écrit directement le symbole à l’endroit du curseur (bureau)</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Entrée</kbd></td>
+                <td>Écrit une équation modifiable dans Google Docs (bureau)</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>L</kbd></td>
+                <td>Copie le code LaTeX</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>D</kbd></td>
+                <td>Ajoute aux favoris</td>
+              </tr>
+              <tr>
+                <td><kbd>Tab</kbd></td>
+                <td>Bascule entre Tout, Favoris et Récents</td>
+              </tr>
+              <tr>
+                <td><kbd>Échap</kbd></td>
+                <td>Ferme la palette ou revient en arrière</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Google Docs & Word -->
+      <article class="carte">
+        <h2>3. Équations dans Word et Google Docs</h2>
+        <div class="grille-2" style="margin-top: 16px;">
+          <div>
+            <h3>Microsoft Word</h3>
+            <p class="texte-doux">
+              Choisissez le format <strong>Équation pour Word</strong> puis collez (<kbd>Ctrl</kbd>+<kbd>V</kbd>
+              ou <kbd>⌘</kbd>+<kbd>V</kbd>). La formule reste modifiable avec l’éditeur d’équations natif de Word.
+            </p>
+          </div>
+          <div>
+            <h3>Google Docs</h3>
+            <p class="texte-doux">
+              Google Docs n’accepte pas le collage d’équations : ouvrez <em>Insertion → Équation</em>,
+              laissez le curseur dans la zone, choisissez votre formule dans MathPalette et faites
+              <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Entrée</kbd>. Pour les matrices ou systèmes,
+              utilisez plutôt <strong>Image pour Google Docs</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Empreintes SHA-256 & données locales -->
+      <article class="carte">
+        <h2>4. Empreintes de vérification et données locales</h2>
+        <p class="texte-doux">
+          Vos favoris et formules enregistrées sont stockés uniquement sur votre appareil :
+          <code>%APPDATA%\fr.mathpalette.app\data.json</code> sur Windows,
+          <code>~/Library/Application Support/fr.mathpalette.app/data.json</code> sur macOS.
+          Les Paramètres permettent d’exporter et réimporter une sauvegarde.
+        </p>
+
+        <div class="tableau-enveloppe">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th>Fichier (v{MATHPALETTE.version})</th>
+                <th>Empreinte SHA-256</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>{win.filename}</code></td>
+                <td><code style="word-break: break-all;">{win.sha256}</code></td>
+              </tr>
+              <tr>
+                <td><code>{mac.filename}</code></td>
+                <td><code style="word-break: break-all;">{mac.sha256}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-stack {
+    display: grid;
+    gap: 24px;
+  }
+
+  .texte-doux {
+    color: var(--encre-douce);
+    font-size: 0.96rem;
+  }
+
+  .lien {
+    color: var(--rouge);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

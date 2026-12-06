@@ -1,0 +1,478 @@
+---
+import katex from 'katex';
+import { MATHPALETTE } from '../data/releases';
+
+interface DemoEntry {
+  id: string;
+  chip: string;
+  name: string;
+  keywords: string[];
+  tex: string;
+  unicode: string;
+  word: string;
+  gdocs: string;
+  latex: string;
+}
+
+const RAW_ENTRIES: DemoEntry[] = [
+  {
+    id: 'somme',
+    chip: 'somme',
+    name: 'Somme indexée',
+    keywords: ['somme', 'sigma', 'sum', 'serie', 'indice'],
+    tex: '\\sum_{k=1}^{n} u_k',
+    unicode: '∑ uₖ (k = 1 à n)',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Équation Google Docs (Ctrl+Maj+Entrée)',
+    latex: '\\sum_{k=1}^{n} u_k',
+  },
+  {
+    id: 'appartient',
+    chip: 'appartient',
+    name: 'Appartenance',
+    keywords: ['appartient', 'element', 'in', 'ensemble', 'reel'],
+    tex: 'x \\in \\mathbb{R}',
+    unicode: 'x ∈ ℝ',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Caractère Unicode direct',
+    latex: 'x \\in \\mathbb{R}',
+  },
+  {
+    id: 'leq',
+    chip: '<=',
+    name: 'Inférieur ou égal',
+    keywords: ['<=', 'inferieur', 'egal', 'leq', 'inegalite'],
+    tex: 'a \\leq b',
+    unicode: 'a ≤ b',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Caractère Unicode direct',
+    latex: 'a \\leq b',
+  },
+  {
+    id: 'vecteur',
+    chip: 'vecteur',
+    name: 'Vecteur AB',
+    keywords: ['vecteur', 'vec', 'fleche', 'ab', 'geometrie'],
+    tex: '\\overrightarrow{AB}',
+    unicode: 'AB⃗',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Image nette à taille du texte',
+    latex: '\\overrightarrow{AB}',
+  },
+  {
+    id: 'integrale',
+    chip: 'integrale',
+    name: 'Intégrale définie',
+    keywords: ['integrale', 'int', 'primitive', 'aire', 'analyse'],
+    tex: '\\int_{a}^{b} f(t)\\,\\mathrm{d}t',
+    unicode: '∫ f(t) dt (de a à b)',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Équation Google Docs (Ctrl+Maj+Entrée)',
+    latex: '\\int_{a}^{b} f(t)\\,\\mathrm{d}t',
+  },
+  {
+    id: 'angle',
+    chip: 'chapeau',
+    name: 'Angle géométrique',
+    keywords: ['chapeau', 'angle', 'abc', 'widehat', 'geometrie'],
+    tex: '\\widehat{ABC}',
+    unicode: '∠ABC',
+    word: 'Équation Word ou PNG haute résolution',
+    gdocs: 'Image nette à taille du texte',
+    latex: '\\widehat{ABC}',
+  },
+  {
+    id: 'limite',
+    chip: 'limite',
+    name: 'Limite à l’infini',
+    keywords: ['limite', 'lim', 'infini', 'tend', 'analyse'],
+    tex: '\\lim_{x \\to +\\infty} f(x)',
+    unicode: 'lim f(x) (x → +∞)',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Équation Google Docs (Ctrl+Maj+Entrée)',
+    latex: '\\lim_{x \\to +\\infty} f(x)',
+  },
+  {
+    id: 'binomial',
+    chip: 'parmi',
+    name: 'Coefficient binomial',
+    keywords: ['parmi', 'binomial', 'combinaison', 'denombrement', 'proba'],
+    tex: '\\binom{n}{k}',
+    unicode: 'C(n, k)',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Image nette à taille du texte',
+    latex: '\\binom{n}{k}',
+  },
+  {
+    id: 'quantif',
+    chip: 'pour tout',
+    name: 'Quantificateurs',
+    keywords: ['pour tout', 'quel que soit', 'existe', 'forall', 'logique'],
+    tex: '\\forall x \\in E,\\; \\exists y \\in F',
+    unicode: '∀x ∈ E, ∃y ∈ F',
+    word: 'Équation Word modifiable (OMML)',
+    gdocs: 'Caractères Unicode directs',
+    latex: '\\forall x \\in E,\\; \\exists y \\in F',
+  },
+];
+
+const entries = RAW_ENTRIES.map((item) => ({
+  ...item,
+  html: katex.renderToString(item.tex, {
+    throwOnError: false,
+    displayMode: false,
+  }),
+}));
+
+const initial = entries[0];
+---
+
+<div class="encart demo-boite" data-math-demo>
+  <div class="demo-entete">
+    <span class="demo-titre">Aperçu interactif de la recherche</span>
+    <a href={MATHPALETTE.webUrl} class="demo-lien">Ouvrir la palette complète ↗</a>
+  </div>
+
+  <label class="demo-label" for="demo-recherche">
+    Saisir un nom en français ou un raccourci
+  </label>
+  <input
+    id="demo-recherche"
+    type="search"
+    class="demo-champ"
+    value="somme"
+    placeholder="Ex. appartient, <=, vecteur, integrale, chapeau…"
+    autocomplete="off"
+    data-demo-input
+  />
+
+  <div class="demo-puces" role="group" aria-label="Exemples rapides">
+    {entries.slice(0, 6).map((item) => (
+      <button
+        type="button"
+        class="demo-puce"
+        data-demo-chip={item.chip}
+        data-active={item.id === initial.id ? 'true' : 'false'}
+      >
+        {item.chip}
+      </button>
+    ))}
+  </div>
+
+  <div class="demo-resultat" aria-live="polite">
+    <div>
+      <div class="demo-nom" data-demo-name>{initial.name}</div>
+      <div class="demo-formule" data-demo-render set:html={initial.html} />
+    </div>
+
+    <button type="button" class="bouton bouton-secondaire demo-copier" data-demo-copy>
+      Copier
+    </button>
+  </div>
+
+  <div class="demo-formats" role="tablist" aria-label="Formats de copie">
+    <button type="button" role="tab" aria-selected="true" class="format-onglet" data-format="word">
+      Word
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="format-onglet" data-format="gdocs">
+      Google Docs
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="format-onglet" data-format="unicode">
+      Unicode
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="format-onglet" data-format="latex">
+      LaTeX
+    </button>
+  </div>
+
+  <div class="demo-sortie">
+    <span class="demo-sortie-etiquette">Sortie :</span>
+    <code data-demo-output>{initial.word}</code>
+  </div>
+
+  <script type="application/json" data-demo-json set:html={JSON.stringify(entries)} />
+</div>
+
+<script>
+  interface ClientEntry {
+    id: string;
+    chip: string;
+    name: string;
+    keywords: string[];
+    html: string;
+    unicode: string;
+    word: string;
+    gdocs: string;
+    latex: string;
+  }
+
+  const root = document.querySelector('[data-math-demo]');
+  if (root) {
+    const jsonEl = root.querySelector<HTMLScriptElement>('[data-demo-json]');
+    const entries: ClientEntry[] = jsonEl ? JSON.parse(jsonEl.textContent || '[]') : [];
+
+    const input = root.querySelector<HTMLInputElement>('[data-demo-input]');
+    const nameEl = root.querySelector<HTMLElement>('[data-demo-name]');
+    const renderEl = root.querySelector<HTMLElement>('[data-demo-render]');
+    const outputEl = root.querySelector<HTMLElement>('[data-demo-output]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-demo-copy]');
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-demo-chip]'));
+    const formatBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-format]'));
+
+    let currentEntry = entries[0];
+    let currentFormat: 'word' | 'gdocs' | 'unicode' | 'latex' = 'word';
+    let copyTimer: number | undefined;
+
+    const normalize = (str: string) =>
+      str
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    function findMatch(query: string): ClientEntry {
+      const q = normalize(query);
+      if (!q) return entries[0];
+      return (
+        entries.find(
+          (e) => normalize(e.chip) === q || e.keywords.some((k) => k === q),
+        ) ||
+        entries.find(
+          (e) =>
+            normalize(e.chip).startsWith(q) ||
+            normalize(e.name).startsWith(q) ||
+            e.keywords.some((k) => k.startsWith(q)),
+        ) ||
+        entries.find(
+          (e) =>
+            normalize(e.name).includes(q) ||
+            e.keywords.some((k) => k.includes(q)),
+        ) ||
+        entries[0]
+      );
+    }
+
+    function refresh() {
+      if (!currentEntry || !nameEl || !renderEl || !outputEl) return;
+      nameEl.textContent = currentEntry.name;
+      renderEl.innerHTML = currentEntry.html;
+      outputEl.textContent = currentEntry[currentFormat];
+
+      chips.forEach((btn) => {
+        btn.dataset.active = btn.dataset.demoChip === currentEntry.chip ? 'true' : 'false';
+      });
+      formatBtns.forEach((btn) => {
+        btn.setAttribute('aria-selected', btn.dataset.format === currentFormat ? 'true' : 'false');
+      });
+    }
+
+    input?.addEventListener('input', () => {
+      currentEntry = findMatch(input.value);
+      refresh();
+    });
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.demoChip || '';
+        if (input) input.value = val;
+        currentEntry = findMatch(val);
+        refresh();
+      });
+    });
+
+    formatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.dataset.format as 'word' | 'gdocs' | 'unicode' | 'latex';
+        if (fmt) {
+          currentFormat = fmt;
+          refresh();
+        }
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!currentEntry) return;
+      const textToCopy = currentFormat === 'latex' ? currentEntry.latex : currentEntry.unicode;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+      } catch {
+        // Fallback silencieux si le presse-papiers est restreint
+      }
+      copyBtn.textContent = 'Copié ✓';
+      copyBtn.dataset.copied = 'true';
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyBtn.textContent = 'Copier';
+        copyBtn.dataset.copied = 'false';
+      }, 1500);
+    });
+  }
+</script>
+
+<style>
+  .demo-boite {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .demo-entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+
+  .demo-titre {
+    font-weight: 600;
+    color: var(--encre);
+  }
+
+  .demo-lien {
+    color: var(--bleu);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .demo-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .demo-champ {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--bordure-douce);
+    background: var(--carte);
+    color: var(--encre);
+    font-family: var(--police-texte);
+    font-size: 0.96rem;
+  }
+
+  .demo-champ:focus {
+    border-color: var(--encre);
+  }
+
+  .demo-puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .demo-puce {
+    border: 1px solid var(--ligne);
+    background: var(--papier-fonce);
+    color: var(--encre-douce);
+    font-family: var(--police-code);
+    font-size: 0.78rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background var(--duree) var(--courbe), border-color var(--duree) var(--courbe);
+  }
+
+  .demo-puce:hover,
+  .demo-puce[data-active='true'] {
+    background: var(--carte);
+    border-color: var(--encre);
+    color: var(--encre);
+  }
+
+  .demo-resultat {
+    background: var(--carte);
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-moyen);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 86px;
+  }
+
+  .demo-nom {
+    font-size: 0.82rem;
+    color: var(--gris);
+    margin-bottom: 4px;
+  }
+
+  .demo-formule {
+    font-size: 1.45rem;
+    color: var(--encre);
+    line-height: 1.3;
+  }
+
+  .demo-copier {
+    min-height: 38px;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+
+  .demo-copier[data-copied='true'] {
+    background: var(--vert);
+    border-color: var(--vert);
+    color: #fffdf8;
+  }
+
+  .demo-formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .format-onglet {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--gris);
+    font-family: var(--police-texte);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: var(--rayon-petit);
+    cursor: pointer;
+    transition: background var(--duree) var(--courbe), color var(--duree) var(--courbe);
+  }
+
+  .format-onglet:hover {
+    background: var(--papier-fonce);
+    color: var(--encre);
+  }
+
+  .format-onglet[aria-selected='true'] {
+    background: var(--encre);
+    color: #fffdf8;
+  }
+
+  .demo-sortie {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--gris);
+    background: var(--carte);
+    border: 1px solid var(--ligne-interne);
+    border-radius: var(--rayon-petit);
+    padding: 8px 11px;
+    overflow-x: auto;
+  }
+
+  .demo-sortie-etiquette {
+    flex-shrink: 0;
+  }
+
+  .demo-sortie code {
+    background: transparent;
+    padding: 0;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,55 @@
+/*
+ * Jetons de design — direction « Cahier & Chemin »
+ * Harmonisés avec l'univers visuel de Lemme et une touche du bleu de MathPalette.
+ */
+:root {
+  /* Papier et surfaces */
+  --papier: #f6f3ea;
+  --papier-fonce: #efeadc;
+  --papier-clair: #fbf8f0;
+  --carte: #fffdf8;
+  --quadrillage: #e9e3d3;
+  --ligne: #d9d2c1;
+  --ligne-interne: #e6e0d0;
+  --bordure-douce: #c9c0ac;
+
+  /* Encres */
+  --encre: #1d2b3a;
+  --encre-douce: #3c4654;
+  --gris: #5b6470;
+  --crayon: #8f8673;
+
+  /* Accents */
+  --rouge: #b4361f;
+  --rouge-fonce: #8e2816;
+  --rouge-pale: #f6e3dc;
+  --rouge-bordure: #e3bdb1;
+
+  --bleu: #1e3a78;
+  --bleu-pale: #e9effa;
+  --bleu-bordure: #c4d3ef;
+
+  --vert: #2f7a4f;
+  --vert-pale: #e6f2eb;
+
+  /* Typographie */
+  --police-titre: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --police-texte: 'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --police-code: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Rayons et rythme */
+  --rayon: 14px;
+  --rayon-moyen: 10px;
+  --rayon-petit: 7px;
+  --largeur-max: 1060px;
+
+  /* Mouvement */
+  --duree: 180ms;
+  --courbe: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree: 0ms;
+  }
+}

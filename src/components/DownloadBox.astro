@@ -1,0 +1,174 @@
+---
+import { MATHPALETTE } from '../data/releases';
+
+const win = MATHPALETTE.downloads.windows;
+const mac = MATHPALETTE.downloads.macos;
+---
+
+<div class="encart telechargement-boite" data-download-box>
+  <div class="dl-ligne-actions">
+    <a
+      href={win.url}
+      class="bouton bouton-primaire dl-principal"
+      data-dl-primary
+      data-win-url={win.url}
+      data-win-label={win.buttonLabel}
+      data-win-meta={`v${MATHPALETTE.version} · ${win.filename} · ${win.size}`}
+      data-win-req={win.requirement}
+      data-mac-url={mac.url}
+      data-mac-label={mac.buttonLabel}
+      data-mac-meta={`v${MATHPALETTE.version} · ${mac.filename} · ${mac.size}`}
+      data-mac-req={mac.requirement}
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 20h14" />
+      </svg>
+      <span data-dl-primary-label>{win.buttonLabel}</span>
+    </a>
+
+    <a
+      href={mac.url}
+      class="bouton bouton-secondaire"
+      data-dl-secondary
+    >
+      <span data-dl-secondary-label>{mac.shortLabel} · {mac.size}</span>
+    </a>
+
+    <a href={MATHPALETTE.webUrl} class="bouton bouton-discret">
+      Essayer dans le navigateur ↗
+    </a>
+  </div>
+
+  <p class="dl-meta">
+    <span data-dl-meta>v{MATHPALETTE.version} · {win.filename} · {win.size}</span>
+    <span aria-hidden="true"> — </span>
+    <span data-dl-req>{win.requirement}</span>
+  </p>
+
+  <details class="accordeon">
+    <summary>Première installation sur Windows et macOS</summary>
+    <div class="dl-aide">
+      <p>
+        <strong>Windows :</strong> l’installeur n’étant pas signé numériquement, Windows SmartScreen
+        peut afficher un avertissement bleu au premier lancement. Cliquez sur
+        <em>« Informations complémentaires »</em> puis sur <em>« Exécuter quand même »</em>.
+        Aucun droit administrateur n’est demandé.
+      </p>
+      <p>
+        <strong>macOS :</strong> ouvrez le fichier <code>.dmg</code> et glissez MathPalette dans
+        <em>Applications</em>. Pour autoriser l’écriture directe au curseur, activez MathPalette dans
+        <em>Réglages Système → Confidentialité et sécurité → Accessibilité</em> (la recherche et la
+        copie fonctionnent aussi sans cette autorisation).
+      </p>
+      <p style="margin-bottom: 0;">
+        <a href="/installation" class="lien-souligne">Voir le guide complet d’installation et les raccourcis →</a>
+      </p>
+    </div>
+  </details>
+
+  <details class="accordeon">
+    <summary>Vérification des fichiers (SHA-256)</summary>
+    <div class="dl-sha">
+      <div>
+        <span class="sha-label">{win.filename}</span>
+        <code>{win.sha256}</code>
+      </div>
+      <div>
+        <span class="sha-label">{mac.filename}</span>
+        <code>{mac.sha256}</code>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+  const box = document.querySelector('[data-download-box]');
+  if (box) {
+    const ua = navigator.userAgent || '';
+    const platform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform || navigator.platform || '';
+    const isMac = /mac/i.test(platform) || /macintosh|mac os x/i.test(ua);
+
+    const primary = box.querySelector<HTMLAnchorElement>('[data-dl-primary]');
+    const primaryLabel = box.querySelector<HTMLElement>('[data-dl-primary-label]');
+    const secondary = box.querySelector<HTMLAnchorElement>('[data-dl-secondary]');
+    const secondaryLabel = box.querySelector<HTMLElement>('[data-dl-secondary-label]');
+    const meta = box.querySelector<HTMLElement>('[data-dl-meta]');
+    const req = box.querySelector<HTMLElement>('[data-dl-req]');
+
+    if (isMac && primary && primaryLabel && secondary && secondaryLabel && meta && req) {
+      primary.href = primary.dataset.macUrl || primary.href;
+      primaryLabel.textContent = primary.dataset.macLabel || 'Télécharger pour macOS';
+      meta.textContent = primary.dataset.macMeta || '';
+      req.textContent = primary.dataset.macReq || '';
+
+      secondary.href = primary.dataset.winUrl || secondary.href;
+      secondaryLabel.textContent = 'Windows (.exe) · 3,0 Mo';
+    }
+  }
+</script>
+
+<style>
+  .dl-ligne-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .dl-meta {
+    margin: 12px 0 0;
+    font-size: 0.83rem;
+    color: var(--gris);
+    font-family: var(--police-code);
+    line-height: 1.5;
+  }
+
+  .dl-aide {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--encre-douce);
+    display: grid;
+    gap: 10px;
+  }
+
+  .dl-aide p {
+    margin: 0;
+  }
+
+  .dl-aide strong {
+    color: var(--encre);
+  }
+
+  .lien-souligne {
+    color: var(--rouge);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dl-sha {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .dl-sha > div {
+    display: grid;
+    gap: 3px;
+  }
+
+  .sha-label {
+    font-weight: 600;
+    color: var(--encre);
+  }
+
+  .dl-sha code {
+    word-break: break-all;
+    padding: 5px 8px;
+    display: block;
+    font-size: 0.76rem;
+  }
+</style>

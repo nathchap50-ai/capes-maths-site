@@ -1,0 +1,442 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadBox from '../components/DownloadBox.astro';
+import MathDemo from '../components/MathDemo.astro';
+import LemmePreview from '../components/LemmePreview.astro';
+import { LEMME, MATHPALETTE } from '../data/releases';
+---
+
+<BaseLayout currentPath="/">
+  <!-- Hero sur papier quadrillé -->
+  <section class="bandeau-cahier">
+    <div class="conteneur hero">
+      <div class="hero-cadre">
+        <div class="surtitre">Préparation au CAPES de mathématiques</div>
+        <h1>Deux logiciels sobres pour rédiger et réviser les maths.</h1>
+        <p class="hero-texte">
+          Des outils de bureau conçus pour travailler au calme sur Windows et macOS.
+          Hors ligne, sans compte à créer et sans données envoyées.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#mathpalette" class="bouton bouton-primaire">
+            Télécharger MathPalette
+          </a>
+          <a href={MATHPALETTE.webUrl} class="bouton bouton-secondaire">
+            Essayer MathPalette en ligne ↗
+          </a>
+          <a href="#lemme" class="bouton bouton-discret">
+            Découvrir Lemme (en cours)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Les deux applications -->
+  <section class="section-page">
+    <div class="conteneur">
+      <!-- MATHPALETTE -->
+      <article id="mathpalette" class="carte">
+        <div class="carte-entete">
+          <div>
+            <div class="badges-ligne">
+              <span class="badge badge-dispo">Disponible · v{MATHPALETTE.version}</span>
+              <span class="badge-meta">Windows · macOS · Version web</span>
+            </div>
+            <h2>MathPalette</h2>
+            <p class="carte-chapeau">
+              Retrouvez, personnalisez et copiez symboles et formules mathématiques dans Word,
+              Google Docs et vos cours, sans connaître LaTeX.
+            </p>
+          </div>
+
+          <div class="raccourci-boite" aria-label="Raccourci global d'ouverture">
+            <span class="raccourci-etiquette">Raccourci bureau</span>
+            <div class="raccourci-touches">
+              <kbd>Ctrl</kbd><span>+</span><kbd>Alt</kbd><span>+</span><kbd>M</kbd>
+              <span class="raccourci-sep">/</span>
+              <kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd>
+            </div>
+          </div>
+        </div>
+
+        <div class="grille-2">
+          <div>
+            <ul class="liste-points">
+              <li>
+                <span>
+                  <strong>Saisie en français naturel :</strong> cherchez « appartient », « chapeau »,
+                  « vecteur », <code>&lt;=</code> ou <code>pi</code>. Les accents et petites fautes sont tolérés.
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong>Compositeur et favoris :</strong> assemblez des fractions, racines ou sommes,
+                  et enregistrez vos expressions fréquentes dans <em>Mes formules</em>.
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong>Équations modifiables partout :</strong> collage direct en équation Word,
+                  écriture d’équation dans Google Docs, caractère Unicode, LaTeX, MathML, PNG ou SVG.
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong>Toujours sous la main :</strong> s’ouvre au-dessus de n’importe quel logiciel
+                  et fonctionne entièrement hors ligne.
+                </span>
+              </li>
+            </ul>
+
+            <DownloadBox />
+          </div>
+
+          <div>
+            <MathDemo />
+          </div>
+        </div>
+
+        <div class="formats-bandeau">
+          <div class="formats-titre">Formats de sortie inclus</div>
+          <div class="formats-grille">
+            <div><strong>Unicode</strong><span>π, ∈, ≤ dans tout texte</span></div>
+            <div><strong>Microsoft Word</strong><span>Équation modifiable (OMML)</span></div>
+            <div><strong>Google Docs</strong><span>Équation ou image ajustée</span></div>
+            <div><strong>LaTeX &amp; MathML</strong><span>Overleaf, web et éditeurs</span></div>
+            <div><strong>PNG &amp; SVG</strong><span>Haute résolution, fond clair ou transparent</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LEMME -->
+      <article id="lemme" class="carte">
+        <div class="carte-entete">
+          <div>
+            <div class="badges-ligne">
+              <span class="badge badge-cours">{LEMME.status} · {LEMME.session}</span>
+              <span class="badge-meta">Windows &amp; macOS (bientôt)</span>
+            </div>
+            <h2>Lemme</h2>
+            <p class="carte-chapeau">
+              Une application de bureau pour préparer le CAPES externe de mathématiques
+              (voies bac+3 et bac+5, CAFEP compris) au rythme d’une séance claire par jour.
+            </p>
+          </div>
+        </div>
+
+        <div class="grille-2">
+          <div class="lemme-colonne-gauche">
+            <blockquote class="citation">
+              {LEMME.tagline}
+            </blockquote>
+
+            <p class="lemme-texte">
+              Un lemme est le résultat intermédiaire qui mène au théorème — comme les séances
+              quotidiennes qui mènent aux écrits. L’application est pensée pour réviser sérieusement,
+              y compris sur papier, sans jargon technique ni notifications envahissantes.
+            </p>
+
+            <ul class="liste-points">
+              <li>
+                <span>
+                  <strong>Parcours adapté au concours :</strong> prise en compte des deux voies
+                  (bac+3 et bac+5) et planification automatique jusqu’aux épreuves.
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong>Répétition espacée et carnet d’erreurs :</strong> les notions reviennent
+                  au bon moment pour ancrer les réflexes de démonstration.
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong>Sources clairement identifiées :</strong> chaque fiche distingue
+                  documents officiels, rapports de jury et exercices rédigés.
+                </span>
+              </li>
+            </ul>
+
+            <!-- Aperçu miniature du principe "cahier + régularité" -->
+            <div class="encart apercu-seance" aria-label="Exemple d'aperçu d'une séance Lemme">
+              <div class="apercu-entete">
+                <span class="apercu-etape">Étape 3 · Dérivation</span>
+                <span class="apercu-jour">Aujourd’hui · 35 min</span>
+              </div>
+              <div class="apercu-corps">
+                <div class="apercu-ligne">
+                  <span class="chemin-point chemin-point--done" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+                    </svg>
+                  </span>
+                  <span class="apercu-fait">Taux d’accroissement et dérivabilité</span>
+                </div>
+                <div class="apercu-ligne apercu-ligne--actuelle">
+                  <span class="chemin-point chemin-point--current" aria-hidden="true"></span>
+                  <span><strong>Théorème de Rolle et accroissements finis</strong></span>
+                </div>
+                <div class="apercu-ligne">
+                  <span class="chemin-point chemin-point--upcoming" aria-hidden="true"></span>
+                  <span class="apercu-avenir">Inégalité des accroissements finis · exercices</span>
+                </div>
+              </div>
+              <div class="apercu-pied">
+                <span>Semaine en cours</span>
+                <div class="regularite-grille" aria-hidden="true">
+                  <span class="case case--faite"></span>
+                  <span class="case case--faite"></span>
+                  <span class="case case--libre"></span>
+                  <span class="case case--faite"></span>
+                  <span class="case case--jour"></span>
+                  <span class="case"></span>
+                  <span class="case"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lemme-actions">
+              <button type="button" class="bouton bouton-secondaire" disabled>
+                Téléchargement bientôt disponible
+              </button>
+              <a
+                href={LEMME.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bouton bouton-discret"
+              >
+                Suivre l’avancement sur GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <LemmePreview />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Principes communs -->
+  <section class="principes-section">
+    <div class="conteneur">
+      <div class="grille-3">
+        <div class="principe-carte">
+          <h3>Travail hors ligne</h3>
+          <p>
+            Une fois installés sur Windows ou macOS, les deux logiciels fonctionnent localement
+            sans connexion internet. La version web de MathPalette fonctionne aussi hors ligne
+            après un premier chargement.
+          </p>
+        </div>
+
+        <div class="principe-carte">
+          <h3>Aucun compte, aucune collecte</h3>
+          <p>
+            Vos formules enregistrées, favoris et données de révision restent dans un fichier
+            local sur votre ordinateur. Ce site ne dépose aucun cookie publicitaire ni traceur.
+          </p>
+        </div>
+
+        <div class="principe-carte">
+          <h3>Gratuit aujourd’hui</h3>
+          <p>
+            Les deux outils sont actuellement partagés librement pour aider à préparer le concours.
+            S’ils évoluent vers une offre payante à l’avenir, cela sera annoncé clairement ici.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .raccourci-boite {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  @media (min-width: 720px) {
+    .raccourci-boite {
+      align-items: flex-end;
+    }
+  }
+
+  .raccourci-etiquette {
+    font-size: 0.78rem;
+    color: var(--gris);
+  }
+
+  .raccourci-touches {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: var(--gris);
+  }
+
+  .raccourci-sep {
+    margin: 0 5px;
+    color: var(--crayon);
+  }
+
+  .formats-bandeau {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ligne-interne);
+  }
+
+  .formats-titre {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--police-code);
+    margin-bottom: 12px;
+  }
+
+  .formats-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+  }
+
+  .formats-grille > div {
+    background: var(--papier-clair);
+    border: 1px solid var(--ligne-interne);
+    border-radius: var(--rayon-petit);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .formats-grille strong {
+    font-size: 0.88rem;
+    color: var(--encre);
+  }
+
+  .formats-grille span {
+    font-size: 0.82rem;
+    color: var(--gris);
+  }
+
+  .lemme-texte {
+    color: var(--encre-douce);
+    font-size: 0.98rem;
+    margin-bottom: 18px;
+  }
+
+  .apercu-seance {
+    margin-bottom: 20px;
+    padding: 15px 16px;
+  }
+
+  .apercu-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ligne-interne);
+  }
+
+  .apercu-etape {
+    font-weight: 600;
+    color: var(--encre);
+  }
+
+  .apercu-jour {
+    font-family: var(--police-code);
+    font-size: 0.78rem;
+    color: var(--rouge);
+    font-weight: 600;
+  }
+
+  .apercu-corps {
+    display: grid;
+    gap: 8px;
+  }
+
+  .apercu-ligne {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.88rem;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+
+  .apercu-ligne--actuelle {
+    background: var(--rouge-pale);
+    color: var(--encre);
+  }
+
+  .apercu-fait {
+    color: var(--gris);
+    text-decoration: line-through;
+  }
+
+  .apercu-avenir {
+    color: var(--gris);
+  }
+
+  .apercu-pied {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ligne-interne);
+    font-size: 0.78rem;
+    color: var(--gris);
+  }
+
+  .regularite-grille {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .case {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--bordure-douce);
+    background: var(--carte);
+  }
+
+  .case--faite {
+    background: var(--encre);
+    border-color: var(--encre);
+  }
+
+  .case--libre {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--papier-fonce),
+      var(--papier-fonce) 2px,
+      var(--bordure-douce) 2px,
+      var(--bordure-douce) 3px
+    );
+  }
+
+  .case--jour {
+    border: 2px solid var(--rouge);
+    background: var(--rouge-pale);
+  }
+
+  .lemme-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+</style>

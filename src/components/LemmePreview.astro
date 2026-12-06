@@ -1,0 +1,84 @@
+---
+import { LEMME } from '../data/releases';
+---
+
+<div class="lemme-colonne-droite">
+  <div class="encart">
+    <div class="chemin-entete">
+      <span>Feuille de route · {LEMME.session}</span>
+      <span class="chemin-etat">Étape 3 / 5</span>
+    </div>
+
+    <ol class="chemin-liste">
+      {LEMME.roadmap.map((step) => (
+        <li class="chemin-item" data-state={step.state}>
+          <span
+            class={`chemin-point chemin-point--${step.state}`}
+            aria-hidden="true"
+          >
+            {step.state === 'done' && (
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+              </svg>
+            )}
+          </span>
+          <div>
+            <div class={`chemin-titre chemin-titre--${step.state}`}>{step.title}</div>
+            <p class="chemin-detail">{step.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .chemin-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--encre);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--ligne-interne);
+  }
+
+  .chemin-etat {
+    font-family: var(--police-code);
+    font-size: 0.78rem;
+    color: var(--rouge);
+  }
+
+  .chemin-titre {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--encre);
+    line-height: 1.3;
+  }
+
+  .chemin-titre--done {
+    color: var(--gris);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+
+  .chemin-titre--current {
+    color: var(--encre);
+  }
+
+  .chemin-titre--upcoming,
+  .chemin-titre--milestone {
+    color: var(--encre-douce);
+    font-weight: 500;
+  }
+
+  .chemin-detail {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+    color: var(--gris);
+    line-height: 1.45;
+  }
+</style>
