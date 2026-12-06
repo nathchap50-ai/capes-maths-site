@@ -1,8 +1,16 @@
 ---
-import { MATHPALETTE } from '../data/releases';
+import type { Telechargement } from '../data/releases';
 
-const win = MATHPALETTE.downloads.windows;
-const mac = MATHPALETTE.downloads.macos;
+interface Props {
+  version: string;
+  downloads: { windows: Telechargement; macos: Telechargement };
+  /** Version à utiliser dans le navigateur, s'il y en a une. */
+  webUrl?: string;
+}
+
+const { version, downloads, webUrl } = Astro.props;
+const win = downloads.windows;
+const mac = downloads.macos;
 ---
 
 <div class="encart telechargement-boite" data-download-box>
@@ -13,11 +21,11 @@ const mac = MATHPALETTE.downloads.macos;
       data-dl-primary
       data-win-url={win.url}
       data-win-label={win.buttonLabel}
-      data-win-meta={`v${MATHPALETTE.version} · ${win.filename} · ${win.size}`}
+      data-win-meta={`v${version} · ${win.filename} · ${win.size}`}
       data-win-req={win.requirement}
       data-mac-url={mac.url}
       data-mac-label={mac.buttonLabel}
-      data-mac-meta={`v${MATHPALETTE.version} · ${mac.filename} · ${mac.size}`}
+      data-mac-meta={`v${version} · ${mac.filename} · ${mac.size}`}
       data-mac-req={mac.requirement}
     >
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -32,17 +40,20 @@ const mac = MATHPALETTE.downloads.macos;
       href={mac.url}
       class="bouton bouton-secondaire"
       data-dl-secondary
+      data-win-short={`${win.shortLabel} · ${win.size}`}
     >
       <span data-dl-secondary-label>{mac.shortLabel} · {mac.size}</span>
     </a>
 
-    <a href={MATHPALETTE.webUrl} class="bouton bouton-discret">
-      Essayer dans le navigateur ↗
-    </a>
+    {webUrl && (
+      <a href={webUrl} class="bouton bouton-discret">
+        Essayer dans le navigateur ↗
+      </a>
+    )}
   </div>
 
   <p class="dl-meta">
-    <span data-dl-meta>v{MATHPALETTE.version} · {win.filename} · {win.size}</span>
+    <span data-dl-meta>v{version} · {win.filename} · {win.size}</span>
     <span aria-hidden="true"> — </span>
     <span data-dl-req>{win.requirement}</span>
   </p>
@@ -50,21 +61,7 @@ const mac = MATHPALETTE.downloads.macos;
   <details class="accordeon">
     <summary>Première installation sur Windows et macOS</summary>
     <div class="dl-aide">
-      <p>
-        <strong>Windows :</strong> l’installeur n’étant pas signé numériquement, Windows SmartScreen
-        peut afficher un avertissement bleu au premier lancement. Cliquez sur
-        <em>« Informations complémentaires »</em> puis sur <em>« Exécuter quand même »</em>.
-        Aucun droit administrateur n’est demandé.
-      </p>
-      <p>
-        <strong>macOS :</strong> ouvrez le fichier <code>.dmg</code> et glissez MathPalette dans
-        <em>Applications</em>. Pour autoriser l’écriture directe au curseur, activez MathPalette dans
-        <em>Réglages Système → Confidentialité et sécurité → Accessibilité</em> (la recherche et la
-        copie fonctionnent aussi sans cette autorisation).
-      </p>
-      <p style="margin-bottom: 0;">
-        <a href="/installation" class="lien-souligne">Voir le guide complet d’installation et les raccourcis →</a>
-      </p>
+      <slot name="aide" />
     </div>
   </details>
 
@@ -84,8 +81,7 @@ const mac = MATHPALETTE.downloads.macos;
 </div>
 
 <script>
-  const box = document.querySelector('[data-download-box]');
-  if (box) {
+  for (const box of document.querySelectorAll<HTMLElement>('[data-download-box]')) {
     const ua = navigator.userAgent || '';
     const platform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform || navigator.platform || '';
     const isMac = /mac/i.test(platform) || /macintosh|mac os x/i.test(ua);
@@ -104,7 +100,7 @@ const mac = MATHPALETTE.downloads.macos;
       req.textContent = primary.dataset.macReq || '';
 
       secondary.href = primary.dataset.winUrl || secondary.href;
-      secondaryLabel.textContent = 'Windows (.exe) · 3,0 Mo';
+      secondaryLabel.textContent = secondary.dataset.winShort || 'Windows (.exe)';
     }
   }
 </script>
@@ -133,15 +129,15 @@ const mac = MATHPALETTE.downloads.macos;
     gap: 10px;
   }
 
-  .dl-aide p {
+  .dl-aide :global(p) {
     margin: 0;
   }
 
-  .dl-aide strong {
+  .dl-aide :global(strong) {
     color: var(--encre);
   }
 
-  .lien-souligne {
+  .dl-aide :global(.lien-souligne) {
     color: var(--rouge);
     font-weight: 600;
     text-decoration: underline;

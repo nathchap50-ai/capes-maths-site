@@ -26,7 +26,7 @@ import { LEMME, MATHPALETTE } from '../data/releases';
             Essayer MathPalette en ligne ↗
           </a>
           <a href="#lemme" class="bouton bouton-discret">
-            Découvrir Lemme (en cours)
+            Télécharger Lemme
           </a>
         </div>
       </div>
@@ -90,7 +90,25 @@ import { LEMME, MATHPALETTE } from '../data/releases';
               </li>
             </ul>
 
-            <DownloadBox />
+            <DownloadBox version={MATHPALETTE.version} downloads={MATHPALETTE.downloads} webUrl={MATHPALETTE.webUrl}>
+              <Fragment slot="aide">
+                <p>
+                  <strong>Windows :</strong> l’installeur n’étant pas signé numériquement, Windows SmartScreen
+                  peut afficher un avertissement bleu au premier lancement. Cliquez sur
+                  <em>« Informations complémentaires »</em> puis sur <em>« Exécuter quand même »</em>.
+                  Aucun droit administrateur n’est demandé.
+                </p>
+                <p>
+                  <strong>macOS :</strong> ouvrez le fichier <code>.dmg</code> et glissez MathPalette dans
+                  <em>Applications</em>. Pour autoriser l’écriture directe au curseur, activez MathPalette dans
+                  <em>Réglages Système → Confidentialité et sécurité → Accessibilité</em> (la recherche et la
+                  copie fonctionnent aussi sans cette autorisation).
+                </p>
+                <p style="margin-bottom: 0;">
+                  <a href="/installation" class="lien-souligne">Voir le guide complet d’installation et les raccourcis →</a>
+                </p>
+              </Fragment>
+            </DownloadBox>
           </div>
 
           <div>
@@ -115,8 +133,8 @@ import { LEMME, MATHPALETTE } from '../data/releases';
         <div class="carte-entete">
           <div>
             <div class="badges-ligne">
-              <span class="badge badge-cours">{LEMME.status} · {LEMME.session}</span>
-              <span class="badge-meta">Windows &amp; macOS (bientôt)</span>
+              <span class="badge badge-dispo">{LEMME.status} · v{LEMME.version}</span>
+              <span class="badge-meta">Windows · macOS · {LEMME.session}</span>
             </div>
             <h2>Lemme</h2>
             <p class="carte-chapeau">
@@ -141,6 +159,12 @@ import { LEMME, MATHPALETTE } from '../data/releases';
             <ul class="liste-points">
               <li>
                 <span>
+                  <strong>Une séance par jour :</strong> en ouvrant l’application, vous savez quoi
+                  travailler aujourd’hui. Le chemin montre ce qui est fait et ce qui vient.
+                </span>
+              </li>
+              <li>
+                <span>
                   <strong>Parcours adapté au concours :</strong> prise en compte des deux voies
                   (bac+3 et bac+5) et planification automatique jusqu’aux épreuves.
                 </span>
@@ -153,8 +177,22 @@ import { LEMME, MATHPALETTE } from '../data/releases';
               </li>
               <li>
                 <span>
+                  <strong>Entraînement libre, sujets et oral :</strong> séries à la carte que l’on
+                  reprend plus tard, sujets d’annales chronométrés, leçons et entretien avec
+                  enregistrement de votre passage.
+                </span>
+              </li>
+              <li>
+                <span>
                   <strong>Sources clairement identifiées :</strong> chaque fiche distingue
                   documents officiels, rapports de jury et exercices rédigés.
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong>Assistant IA facultatif :</strong> avec un abonnement Claude ou ChatGPT
+                  déjà en place, Lemme peut lire une copie photographiée ou répondre à une question
+                  sur une notion. Rien ne part sans votre accord, et l’application est complète sans.
                 </span>
               </li>
             </ul>
@@ -197,19 +235,30 @@ import { LEMME, MATHPALETTE } from '../data/releases';
               </div>
             </div>
 
-            <div class="lemme-actions">
-              <button type="button" class="bouton bouton-secondaire" disabled>
-                Téléchargement bientôt disponible
-              </button>
-              <a
-                href={LEMME.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bouton bouton-discret"
-              >
-                Suivre l’avancement sur GitHub ↗
-              </a>
-            </div>
+            <DownloadBox version={LEMME.version} downloads={LEMME.downloads}>
+              <Fragment slot="aide">
+                <p>
+                  <strong>Windows :</strong> l’installeur n’étant pas signé numériquement, Windows SmartScreen
+                  peut afficher un avertissement bleu au premier lancement. Cliquez sur
+                  <em>« Informations complémentaires »</em> puis sur <em>« Exécuter quand même »</em>.
+                  Aucun droit administrateur n’est demandé.
+                </p>
+                <p>
+                  <strong>macOS :</strong> ouvrez le fichier <code>.dmg</code> et glissez Lemme dans
+                  <em>Applications</em>. L’application n’étant pas signée par Apple, macOS refuse la
+                  première ouverture : allez dans <em>Réglages Système → Confidentialité et sécurité</em>,
+                  puis cliquez sur <em>« Ouvrir quand même »</em> en bas de la page.
+                </p>
+                <p style="margin-bottom: 0;">
+                  <a href="/installation#lemme" class="lien-souligne">Voir le guide d’installation de Lemme →</a>
+                </p>
+              </Fragment>
+            </DownloadBox>
+
+            <p class="lemme-suivi">
+              Code source ouvert :
+              <a href={LEMME.githubUrl} target="_blank" rel="noopener noreferrer">suivre l’avancement sur GitHub ↗</a>
+            </p>
           </div>
 
           <LemmePreview />
@@ -433,10 +482,15 @@ import { LEMME, MATHPALETTE } from '../data/releases';
     background: var(--rouge-pale);
   }
 
-  .lemme-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
+  .lemme-suivi {
+    margin: 14px 0 0;
+    font-size: 0.88rem;
+    color: var(--gris);
+  }
+
+  .lemme-suivi a {
+    color: var(--encre);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

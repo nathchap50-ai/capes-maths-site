@@ -1,12 +1,15 @@
 ---
 import { LEMME } from '../data/releases';
+
+const etapeEnCours = LEMME.roadmap.findIndex((step) => step.state === 'current') + 1;
+const etapes = LEMME.roadmap.length;
 ---
 
 <div class="lemme-colonne-droite">
   <div class="encart">
     <div class="chemin-entete">
       <span>Feuille de route · {LEMME.session}</span>
-      <span class="chemin-etat">Étape 3 / 5</span>
+      {etapeEnCours > 0 && <span class="chemin-etat">Étape {etapeEnCours} / {etapes}</span>}
     </div>
 
     <ol class="chemin-liste">
