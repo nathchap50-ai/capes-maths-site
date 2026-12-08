@@ -72,14 +72,14 @@ export interface RoadmapStep {
   state: 'done' | 'current' | 'upcoming' | 'milestone';
 }
 
-const LEMME_TAG = 'lemme-v0.1.0';
+const LEMME_TAG = 'lemme-v0.2.1';
 const LEMME_BASE = `https://github.com/${RELEASE_REPO}/releases/download/${LEMME_TAG}`;
 
 export const LEMME = {
   name: 'Lemme',
   status: 'Disponible',
-  version: '0.1.0',
-  releaseDate: '6 décembre 2026',
+  version: '0.2.1',
+  releaseDate: '8 décembre 2026',
   tag: LEMME_TAG,
   session: 'CAPES 2027',
   githubUrl: 'https://github.com/nathchap50-ai/lemme-capes',
@@ -89,21 +89,21 @@ export const LEMME = {
       os: 'Windows',
       shortLabel: 'Windows (.exe)',
       buttonLabel: 'Télécharger pour Windows',
-      filename: 'Lemme_0.1.0_x64-setup.exe',
-      size: '6,7 Mo',
+      filename: 'Lemme_0.2.1_x64-setup.exe',
+      size: '6,8 Mo',
       requirement: 'Windows 10 ou 11 (64 bits) · sans droits administrateur',
-      sha256: 'cd5ca2317ba11bfc203219c08ab797033b0b41ea070f30603fa1324b6fac495f',
-      url: `${LEMME_BASE}/Lemme_0.1.0_x64-setup.exe`,
+      sha256: 'd8f79c7f02723aef18b68f7279c487738f68b2e0324c017c2d1b3821efd3a635',
+      url: `${LEMME_BASE}/Lemme_0.2.1_x64-setup.exe`,
     },
     macos: {
       os: 'macOS',
       shortLabel: 'macOS (.dmg)',
       buttonLabel: 'Télécharger pour macOS',
-      filename: 'Lemme_0.1.0_universal.dmg',
-      size: '16,1 Mo',
+      filename: 'Lemme_0.2.1_universal.dmg',
+      size: '16,2 Mo',
       requirement: 'macOS 10.13 ou plus récent (Apple Silicon et Intel · universel)',
-      sha256: '73b0748ed91fc94f59927ce4075061135b69f2762fb3d02fa7981c17f6a76f07',
-      url: `${LEMME_BASE}/Lemme_0.1.0_universal.dmg`,
+      sha256: 'ce6c3ab96a46f9f4de5adb6050fda808953140fd5da55b8775cd6f56e82ffbdc',
+      url: `${LEMME_BASE}/Lemme_0.2.1_universal.dmg`,
     },
   } satisfies Record<'windows' | 'macos', Telechargement>,
   tagline:
