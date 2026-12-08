@@ -15,6 +15,13 @@ npm run build    # génération statique dans dist/
 
 Toutes les versions, tailles de fichiers, empreintes SHA-256 et URLs de téléchargement (MathPalette et Lemme) sont regroupées dans `src/data/releases.ts`. Les installateurs de Lemme sont publiés sous l’étiquette `lemme-vX.Y.Z` ; ils sont construits par le workflow « Installateurs » du dépôt `lemme-capes` (Windows) et en local pour le `.dmg` universel.
 
+**Publier une nouvelle version de Lemme** (une fois publiée `vX.Y.Z` dans `lemme-capes` par `npm run publier`) :
+
+```bash
+npm run publier-lemme -- X.Y.Z   # version lemme-vX.Y.Z ici, fichiers, empreintes, releases.ts, vérification, commit
+git push                         # Cloudflare Pages remet le site en ligne
+```
+
 - **Aujourd’hui :** les installeurs `.exe` et `.dmg` sont hébergés dans les **GitHub Releases** de ce dépôt public (`nathchap50-ai/capes-maths-site`), ce qui permet de garder le dépôt du code source de MathPalette privé.
 - **Plus tard (commercial / Cloudflare R2) :** il suffit de remplacer `RELEASE_BASE` dans `src/data/releases.ts` par l’URL publique de votre bucket Cloudflare R2.
 
